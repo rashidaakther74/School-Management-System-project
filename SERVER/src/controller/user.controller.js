@@ -1,6 +1,7 @@
 const { Webhook } = require("svix");
 const UserModel = require("../models/user.model");
-const { getAuth } = require("@clerk/express");
+const { getAuth, clerkClient } = require("@clerk/express");
+const User = require("../models/user.model");
 const handleUserCreated = async (
   clerkId,
   emailAddresses,
@@ -159,6 +160,8 @@ const clerkWebhookHandler = async (req, res) => {
 const getLoggedInUser = async (req, res) => {
   try {
     const { userId } = getAuth(req);
+    console.log(userId)
+
     if (!userId) {
       return res.status(401).json({
         statusCode: 401,
@@ -167,6 +170,7 @@ const getLoggedInUser = async (req, res) => {
     }
 
     const user = await UserModel.findOne({ clerkId: userId });
+    console.log(user)
 
     if (!user) {
       return res.status(404).json({
@@ -190,7 +194,117 @@ const getLoggedInUser = async (req, res) => {
   }
 };
 
+const getAllUsers = async (req, res) => {
+  try {
+    const { search, scope } = req.query;
+    let filter = {};
+
+    if (search && search.trim() !== "") {
+      const searchRegex = { $regex: search, $options: "i" };
+
+      if (scope === "all") {
+        filter.$or = [
+          { firstName: searchRegex },
+          { lastName: searchRegex },
+          { email: searchRegex }
+        ];
+      } else if (scope === "email") {
+        filter.email = searchRegex;
+      } else {
+        filter.$or = [
+          { firstName: searchRegex },
+          { lastName: searchRegex }
+        ];
+      }
+    }
+
+    const users = await User.find(filter).sort({ createdAt: -1 });
+
+    res.status(200).json({
+      statusCode: 200,
+      message: "Users retrieved successfully",
+      data: users,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
+
+const updateUserRole = async (req,res) => {
+  try {
+    const {userId} = req.params;
+    console.log(userId)
+    const {role} = req.body;
+
+    if(!["user", "admin"].includes(role)){
+      return res.status(400).json({
+        statusCode: 400,
+        message: "Invalid role spacified",
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      {role},
+      {new:true},
+    );
+
+    if(!user){
+      return res.status(404).json({
+        statusCode: 404,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      statusCode: 200,
+      message: "User role updated successfully",
+      data:user,
+    })
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      messasge: "Internal server error",
+      error,
+    })
+  }
+}
+
+const deleteUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    await clerkClient.users.deleteUser(user.clerkId);
+
+    await User.findByIdAndDelete(id);
+
+    res.status(200).json({
+      statusCode: 200,
+      message: "User deleted successfully from DB and Clerk",
+    });
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      message: "Failed to delete user",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   clerkWebhookHandler,
   getLoggedInUser,
+  getAllUsers,
+  updateUserRole,
+  deleteUser,
 };

@@ -24,7 +24,7 @@ const noticeFindHandler = async (req,res) => {
              res.status(404).json({
             statusCode : 404,
             message : "Notice not found",
-            error : error,
+            // error : error,
         })
         }
 

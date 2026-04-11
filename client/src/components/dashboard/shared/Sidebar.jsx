@@ -19,6 +19,11 @@ const Sidebar = ({ setOpen, isMobile }) => {
             label: "Notice",
             icon: FileText
         },
+         {
+            path: "/dashboard/course",
+            label: "Courses",
+            icon: FileText
+        },
         {
             path: "/dashboard/profile",
             label: "Profile",
@@ -28,7 +33,7 @@ const Sidebar = ({ setOpen, isMobile }) => {
             path: "/dashboard/settings",
             label: "Settings",
             icon: Settings
-        }
+        },
     ]
 
   return (

@@ -23,7 +23,7 @@ const userSchema = new Schema({
     },
     role : {
         type : String,
-        enum : ["user", "modarator", "ädmin"],
+        enum : ["user", "moderator", "admin"],
         default: "user",
     },
     },

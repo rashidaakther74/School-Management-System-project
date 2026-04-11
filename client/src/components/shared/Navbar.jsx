@@ -25,6 +25,10 @@ const navitems = [
     pathName: "Result",
   },
   {
+    path: "/profile",
+    pathName: "Profile",
+  },
+  {
     path: "/dashboard",
     pathName: "Dashboard",
   },
