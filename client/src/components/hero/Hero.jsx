@@ -1,24 +1,48 @@
 const Hero = () => {
   return (
     <div
-  className="hero min-h-[calc(100vh-20rem)]"
-  style={{
-    backgroundImage:
-      "url(https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp)",
-  }}
->
-  <div className="hero-overlay"></div>
-  <div className="hero-content text-neutral-content text-center">
-    <div className="max-w-md">
-      <h1 className="mb-5 text-5xl font-bold">Hello there</h1>
-      <p className="mb-5">
-        Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
-        quasi. In deleniti eaque aut repudiandae et a id nisi.
-      </p>
-      <button className="btn btn-primary">Get Started</button>
+      className="hero min-h-[calc(100vh-12rem)] bg-base-200"
+      style={{
+       
+        backgroundImage:
+          "url(https://images.unsplash.com/photo-1541339907198-e08756defefe?q=80&w=1600&auto=format&fit=crop)",
+        backgroundPosition: 'center 30%',
+      }}
+    >
+    
+      <div className="hero-overlay bg-black/70 backdrop-blur-[2px]"></div>
+      
+      <div className="hero-content text-center text-neutral-content p-6 md:p-10">
+        <div className="max-w-3xl space-y-6">
+          
+          
+          <div className="inline-flex items-center justify-center px-4 py-1 rounded-full bg-white/10 border border-white/20 text-xs md:text-sm font-medium tracking-wider uppercase text-white/90">
+             🏫 EST. 1995 | Excellence in Education
+          </div>
+
+          
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-white">
+            Shaping Leaders of <span className="text-primary">Tomorrow</span>
+          </h1>
+          
+         
+          <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
+            Welcome to Our School, where academic brilliance meets holistic development. We provide a nurturing environment that inspires curiosity, fosters creativity, and prepares students for a dynamic future.
+          </p>
+          
+          
+          <div className="flex flex-wrap gap-4 justify-center pt-6">
+            <button className="btn btn-primary btn-md md:btn-lg rounded-full px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-all duration-300 font-bold">
+              Admissions Open
+            </button>
+            <button className="btn btn-outline btn-md md:btn-lg rounded-full px-8 text-white border-white/50 hover:bg-white/10 hover:border-white transition-all duration-300">
+              Explore Campus
+            </button>
+          </div>
+          
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   );
 };
 
